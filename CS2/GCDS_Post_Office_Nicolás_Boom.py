@@ -5,6 +5,7 @@ Bugs: None known
 Date: 12/04/2026
 Bonuses: None
     12/10/2026 2:50: Full post office assignment
+    12/11/2026 9:30: Bug fix in price found for unmailable
 """
 
 
@@ -99,6 +100,8 @@ def get_price(package_type, zones):
         price = 2.95 + .25*zones
     elif package_type == "lp":
         price = 3.95 + .35*zones
+    else:
+        price = -1
         
     return price
 
@@ -151,7 +154,10 @@ that represent, in order, the length, height, thickness, starting zip code and e
 
         price = get_price(package_type, zones)
 
-        print(price)
+        if price == -1:
+            print("UNMAILABLE")
+        else:
+            print(price)
 
         if not keep_going():
             break
